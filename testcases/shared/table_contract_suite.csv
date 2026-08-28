@@ -1,0 +1,77 @@
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+TABLE_CONTRACT_001,"Render table structure","Adapter can open target screen and table is loaded.","N/A","1. Open screen using adapter
+2. Observe table container
+3. Observe header and body","1. Table container is visible
+2. Header is visible
+3. Body region is visible"
+
+TABLE_CONTRACT_002,"Render records within active page size","supportsPagination=true and dataset has records.","Active rows-per-page value","1. Read visible row count
+2. Read active page-size value","1. Visible row count is >= 1
+2. Visible row count does not exceed active page size"
+
+TABLE_CONTRACT_003,"Display pagination controls","supportsPagination=true.","N/A","1. Observe pagination area","1. Rows-per-page selector is visible
+2. Page indicator is visible
+3. First, Previous, Next and Last controls are visible"
+
+TABLE_CONTRACT_004,"Change rows-per-page value","supportsPagination=true and table has enough records.","rowsPerPageSmall from adapter.dataset","1. Change rows-per-page to configured small value
+2. Wait for refresh","1. New page-size value is applied
+2. Visible rows do not exceed configured value"
+
+TABLE_CONTRACT_005,"Navigate to next page","supportsPagination=true and totalPages > 1.","N/A","1. Capture current page index
+2. Click Next","1. Current page increments by 1
+2. Rows refresh for new page"
+
+TABLE_CONTRACT_006,"Navigate to previous page","supportsPagination=true and currentPage > 1.","N/A","1. Capture current page index
+2. Click Previous","1. Current page decrements by 1
+2. Rows refresh for new page"
+
+TABLE_CONTRACT_007,"Navigate directly to first page","supportsPagination=true and currentPage > 1.","N/A","1. Click First","1. Current page is 1
+2. First and Previous are disabled"
+
+TABLE_CONTRACT_008,"Navigate directly to last page","supportsPagination=true and totalPages > 1.","N/A","1. Click Last","1. Current page equals total pages
+2. Next and Last are disabled"
+
+TABLE_CONTRACT_009,"Reset position after rows-per-page change","supportsPagination=true and currentPage > 1.","rowsPerPageLarge from adapter.dataset","1. Move to page > 1
+2. Change rows-per-page","1. Pagination recalculates
+2. Current page resets to page 1"
+
+TABLE_CONTRACT_010,"Keep row set consistent after forward and backward navigation","supportsPagination=true and totalPages > 1.","N/A","1. Capture row identities on page N
+2. Click Next then Previous
+3. Capture row identities again","1. Returned page index matches original
+2. Row identities match original set"
+
+TABLE_CONTRACT_011,"Show empty state when dataset has no records","Adapter supports empty-state setup via keyword or fixture.","No-result keyword","1. Apply no-result state
+2. Observe table body","1. Empty state is displayed
+2. Data rows are not displayed"
+
+TABLE_CONTRACT_012,"Open toggle columns menu","supportsColumnToggle=true and openToggleMenu is available.","N/A","1. Open toggle menu","1. Toggle menu is visible
+2. At least one toggle option is listed"
+
+TABLE_CONTRACT_013,"Verify configurable columns are listed once","supportsColumnToggle=true and toggle menu is open.","N/A","1. Read toggle option labels
+2. Compare labels with table headers","1. Toggle labels contain no duplicates
+2. Labels map to configurable table columns"
+
+TABLE_CONTRACT_014,"Toggle one configured column off and on","supportsColumnToggle=true.","toggleColumnLabel from adapter.dataset","1. Disable target column
+2. Re-enable same column","1. Target column becomes hidden after disable
+2. Target column becomes visible after re-enable"
+
+TABLE_CONTRACT_015,"Hide multiple optional columns","supportsColumnToggle=true and at least two optional columns are enabled.","Two optional columns","1. Disable two optional columns","1. Both columns are hidden
+2. Table layout remains valid"
+
+TABLE_CONTRACT_016,"Restore hidden columns individually","supportsColumnToggle=true and multiple columns are hidden.","Hidden columns from prior step","1. Re-enable hidden columns one by one","1. Each enabled column becomes visible
+2. Other hidden columns remain hidden until enabled"
+
+TABLE_CONTRACT_017,"Verify toggle state reflects table state","supportsColumnToggle=true.","N/A","1. Hide one column
+2. Reopen toggle menu","1. Hidden column is unchecked
+2. Visible columns are checked"
+
+TABLE_CONTRACT_018,"Verify column visibility persists after menu closes","supportsColumnToggle=true.","Any optional column","1. Hide a column
+2. Close toggle menu","1. Hidden column remains hidden
+2. Table stays functional"
+
+TABLE_CONTRACT_019,"Verify column visibility after refresh","supportsColumnToggle=true and adapter.refreshPage is available.","Any optional column","1. Hide a column
+2. Refresh current view","1. Column visibility after refresh follows product persistence behavior"
+
+TABLE_CONTRACT_020,"Verify table remains functional after hiding columns","supportsColumnToggle=true.","N/A","1. Hide one or more columns
+2. Use pagination or search","1. Table interactions still work
+2. Hidden columns remain hidden"

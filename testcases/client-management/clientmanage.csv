@@ -1,0 +1,29 @@
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+CM_001,"Open Client Management page","User has successfully logged into the application","N/A","1. Navigate to Client Management page","1. Client Management page is displayed
+2. Client table is visible
+3. Client table data is loaded
+4. Add New Client button is visible
+5. Add New Client button is enabled"
+CM_002,"Open Client Detail page from Client table","1. User is on the Client Management page
+2. At least one client exists in the table","Client Name = achu2 lastname","1. Select the client record 'achu2 lastname' from the Client table","1. Client Detail page is displayed
+2. Selected client's profile is loaded successfully
+3. Client name displayed in the page header matches 'achu2 lastname'"
+CM_003,"Search client and open Client Detail page","1. User has successfully logged into the application
+2. User is on the Client Management page","Search Keyword = achu2 lastname","1. Enter the search keyword into the Search box
+2. Select the matching client record from the Client table","1. Client table displays records matching the search keyword
+2. Selected client's profile is loaded successfully
+3. Client Detail page is displayed
+4. Client name displayed in the page header matches 'achu2 lastname'"
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+CM_004,"Open Client Action Menu","1. User has successfully logged into the application
+2. User is on the Client Management page
+3. Client table contains at least one client record","N/A","1. Select the client record 'achu2 lastname' from the Client table","1. Action menu is displayed
+2. View option is displayed in the menu
+3. Edit option is displayed in the menu
+4. Delete option is displayed in the menu"
+CM_005,"Open Client Action Menu and click View","1. User has successfully logged into the application
+2. User is on the Client Management page
+3. Client table contains at least one client record","N/A","1. Select the client record 'achu2 lastname' from the Client table
+2. Click option View in the nb Action menu","1. Selected client's profile is loaded successfully
+2. Client Detail page is displayed
+3. Client name displayed in the page header matches 'achu2 lastname'"

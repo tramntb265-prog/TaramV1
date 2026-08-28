@@ -1,0 +1,69 @@
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+ADD_CLIENT_001,"Open Add Client dialog","User is on Client Management page","N/A","1. Click Add New Client button","1. Add Client dialog is displayed
+2. First Name field is displayed
+3. Last Name field is displayed
+4. Email field is displayed
+5. Mobile field is displayed
+6. Primary Language field is displayed
+7. NDIS Number field is displayed
+8. Address field is displayed
+9. Cancel button is displayed
+10. Save button is displayed"
+ADD_CLIENT_002,"Validate mandatory fields","Add Client dialog is displayed","N/A","1. Leave all mandatory fields empty
+2. Click Save","1. 'Required' error is displayed below First Name
+2. 'Required' error is displayed below Last Name
+3. 'Required' error is displayed below Email
+4. 'Required' error is displayed below Mobile
+5. No validation error is displayed for Primary Language
+6. No validation error is displayed for NDIS Number
+7. No validation error is displayed for Address
+8. Add Client dialog remains open"
+ADD_CLIENT_003,"Validate email format","Add Client dialog is displayed","First Name=John; Last Name=Doe; Email=testexample.com; Mobile=0412345678","1. Enter valid First Name
+2. Enter valid Last Name
+3. Enter an invalid Email
+4. Enter a valid Mobile
+5. Click Save","1. 'Email must be a valid email' error is displayed below Email
+2. No validation error is displayed below First Name
+3. No validation error is displayed below Last Name
+4. No validation error is displayed below Mobile
+5. Add Client dialog remains open"
+ADD_CLIENT_004,"Validate mobile length","Add Client dialog is displayed","First Name=John; Last Name=Doe; Email=john@test.com; Mobile=041234567","1. Enter valid First Name
+2. Enter valid Last Name
+3. Enter valid Email
+4. Enter a Mobile number with fewer than 10 digits
+5. Click Save","1. 'Must be exactly 10 digits' error is displayed below Mobile
+2. No validation error is displayed below First Name
+3. No validation error is displayed below Last Name
+4. No validation error is displayed below Email
+5. Add Client dialog remains open"
+ADD_CLIENT_005,"Validate NDIS number","Add Client dialog is displayed","First Name=John; Last Name=Doe; Email=john@test.com; Mobile=0412345678; NDIS Number=<invalid>","1. Enter valid First Name
+2. Enter valid Last Name
+3. Enter valid Email
+4. Enter valid Mobile
+5. Enter an invalid NDIS Number
+6. Click Save","1. NDIS Number validation error is displayed
+2. No validation error is displayed below First Name
+3. No validation error is displayed below Last Name
+4. No validation error is displayed below Email
+5. No validation error is displayed below Mobile
+6. Add Client dialog remains open"
+ADD_CLIENT_006,"Add client successfully with mandatory fields","Add Client dialog is displayed","First Name=John; Last Name=Doe; Email=john.doe@test.com; Mobile=0412345678; Address=123","1. Enter a valid First Name
+2. Enter a valid Last Name
+3. Enter a valid Email
+4. Enter a valid Mobile
+5. Enter '123' into Address
+6. Select a returned address from Address Finder
+7. Click Save","1. Add Client dialog is closed
+2. Success notification is displayed
+3. Client can be found by searching First Name 'John'"
+ADD_CLIENT_007,"Add client successfully with all fields","Add Client dialog is displayed","First Name=John; Last Name=Doe; Email=john.doe@test.com; Mobile=0412345678; Primary Language=English; NDIS Number=<valid>; Address=123","1. Enter a valid First Name
+2. Enter a valid Last Name
+3. Enter a valid Email
+4. Enter a valid Mobile
+5. Enter Primary Language
+6. Enter a valid NDIS Number
+7. Enter '123' into Address
+8. Select a returned address from Address Finder
+9. Click Save","1. Add Client dialog is closed
+2. Success notification is displayed
+3. Client can be found by searching First Name 'John'"

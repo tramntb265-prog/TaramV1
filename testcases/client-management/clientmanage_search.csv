@@ -1,0 +1,28 @@
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+TS_CM_SRCH_01,"Search client with exact match","User is on Client Management page","Search Keyword = Noi noi lastname","1. Open Client Management page
+2. Enter the exact search keyword into the Search box","1. Client table displays exactly one matching record
+2. Displayed record matches the search keyword exactly"
+TS_CM_SRCH_02,"Search client with partial match","User is on Client Management page","Search Keyword = achu","1. Open Client Management page
+2. Enter the partial search keyword into the Search box","1. Client table displays all records containing the search keyword
+2. Every displayed record contains the search keyword in at least one searchable field"
+TS_CM_SRCH_03,"Search client without case sensitivity","User is on Client Management page","Search Keyword = NOI NOI","1. Open Client Management page
+2. Enter the search keyword using uppercase letters into the Search box","1. Search results are identical to using lowercase or mixed-case keywords"
+TS_CM_SRCH_04,"Search client across searchable fields","User is on Client Management page","Search Keyword = maximum12345","1. Open Client Management page
+2. Enter the search keyword into the Search box","1. Client table displays records matching the keyword in any searchable field
+2. Matching records are returned regardless of whether the keyword belongs to Name, Email, Mobile or NDIS Number"
+TS_CM_SRCH_05,"Search with non-existing keyword","User is on Client Management page","Search Keyword = invaliduser999","1. Open Client Management page
+2. Enter the search keyword into the Search box","1. Client table displays no records
+2. Empty state message is displayed"
+TS_CM_SRCH_06,"Search using special characters","User is on Client Management page","Search Keyword = testy132_noinoi^@yopmail.com","1. Open Client Management page
+2. Enter the search keyword containing special characters into the Search box","1. Search request completes successfully
+2. Application remains stable
+3. Matching records are displayed if they exist, otherwise the empty state is displayed"
+TS_CM_SRCH_07,"Clear search keyword","User has searched for client records","Search Keyword = achu","1. Enter the search keyword into the Search box
+2. Clear the Search box","1. Client table reloads the default client list
+2. Pagination is reset to the first page
+3. Search box is empty"
+TS_CM_SRCH_08,"Search with pagination","User is on Client Management page","Search Keyword returns more than one page of results","1. Open Client Management page
+2. Enter the search keyword into the Search box
+3. Click Next Page","1. Next page of search results is displayed
+2. Search keyword remains unchanged
+3. Pagination reflects the filtered search results"

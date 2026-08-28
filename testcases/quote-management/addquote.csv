@@ -1,0 +1,17 @@
+Test Case ID,Scenario,Preconditions,Test Data,Step Number,Steps,Expected Results
+QUOTE_HAPPY_001,Create new quote successfully with NDIS item and Online payment,User logged in and navigated to New Quote screen.,Client: Noiter Mr; NDIS Keyword: house; Quantity: 3; Payment: Online,1,Open screen using adapter,Screen is loaded successfully
+,,,,2,Click Add Client button,Client popup is opened
+,,,,3,"Search by typing ""Noiter Mr"", wait for search result, and select option ""Noiter Mr""","Popup closes, client info shows in Quote To section, and Add item button is enabled"
+,,,,4,Click Add item button > Select NDIS Service Item,Add NDIS Item popup is opened
+,,,,5,"Search for Support item by input ""house"", select first option, input quantity = 3, and click Save","Popup closes, bubble message ""Add Item successful!"" is displayed, and NDIS item info shows in Items > NDIS Services section"
+,,,,6,Select Payment Method = Online,Online payment option is selected
+,,,,7,Click Send button,Confirmation box is opened
+,,,,8,Click Yes on confirmation box,"Bubble box ""save successfully"" shows, page redirects to https://dev.flexigrow.app/quote/preview/, and network intercepts quote UUID from /api/proxy/api/quote/{uuid}"
+QUOTE_HAPPY_002,Create new quote successfully with Inventory item and Online payment,User logged in and navigated to New Quote screen.,Client: Noiter Mr; Inventory Keyword: guila; Quantity: 2; Payment: Online,1,Open screen using adapter,Screen is loaded successfully
+,,,,2,Click Add Client button,Client popup is opened
+,,,,3,"Search by typing ""Noiter Mr"", wait for search result, and select option ""Noiter Mr""","Popup closes, client info shows in Quote To section, and Add item button is enabled"
+,,,,4,Click Add item button > Select Inventory Item,Add Inventory Item popup is opened
+,,,,5,"Search for item by input ""ree"", select first option, input quantity = 2, and click Save","Popup closes, bubble message ""Create Item successful!"" is displayed, and Inventory item info shows in Items > Inventory section"
+,,,,6,Select Payment Method = Online,Online payment option is selected
+,,,,7,Click Send button,Confirmation box is opened
+,,,,8,Click Yes on confirmation box,"Bubble box ""save successfully"" shows, page redirects to https://dev.flexigrow.app/quote/preview/, and network intercepts quote UUID from /api/proxy/api/quote/{uuid}"

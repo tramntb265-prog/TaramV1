@@ -1,0 +1,26 @@
+{
+  "name": "taramv1",
+  "version": "1.0.0",
+  "description": "Playwright Automation Framework with MCP AI Self-Healing",
+  "main": "index.js",
+  "scripts": {
+    "test:clients": "playwright test clients/clientsManage.spec.ts -c ./config/playwright.config.ts",
+    "test:clients1": "playwright test -c ./config/playwright.config.ts --grep @ClientsManage --headed",
+    "test:clients_ui": "playwright test -c ./config/playwright.config.ts tests/clients --ui",
+    "test:quotes_ui": "playwright test -c ./config/playwright.config.ts tests/quotes --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^16.4.5",
+    "openai": "^4.28.0"
+  }
+}

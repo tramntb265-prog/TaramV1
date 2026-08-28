@@ -1,0 +1,52 @@
+Test Case ID,Scenario,Preconditions,Test Data,Steps,Expected Results
+DELETE_CLIENT_001,"Open Delete Confirmation dialog","User is on Client Management page. A new client has been successfully created.","Client Name","1. Enter the client name in the search box
+2. Click the Action (⋯) button for the client row
+3. Select Delete","1. Client is displayed in the search result
+2. Action menu is displayed
+3. Delete Confirmation dialog is displayed
+4. Confirmation message 'Are you sure you want to delete this client?' is displayed
+5. Cancel button is displayed
+6. Yes button is displayed"
+
+DELETE_CLIENT_002,"Cancel client deletion","Delete Confirmation dialog is displayed.","Client Name","1. Click Cancel","1. Confirmation dialog is closed
+2. Client is not deleted
+3. Client remains visible in the client list"
+
+DELETE_CLIENT_003,"Close Delete Confirmation dialog using Close icon","Delete Confirmation dialog is displayed.","Client Name","1. Click the Close (X) icon","1. Confirmation dialog is closed
+2. Client is not deleted
+3. Client remains visible in the client list"
+
+DELETE_CLIENT_004,"Delete client successfully","Delete Confirmation dialog is displayed.","Client Name","1. Click Yes","1. Client is deleted successfully
+2. Confirmation dialog is closed
+3. Success notification is displayed
+4. Client no longer appears in the client list"
+
+
+DELETE_CLIENT_006,"Delete action is available from Action menu","User is on Client Management page. At least one client exists.","N/A","1. Click the Action (⋯) button for any client","1. Action menu is displayed
+2. View option is displayed
+3. Edit option is displayed
+4. Delete option is displayed"
+
+DELETE_CLIENT_007,"Confirmation dialog content validation","Delete Confirmation dialog is displayed.","N/A","1. Observe the dialog","1. Dialog title is 'Confirmation'
+2. Confirmation message is 'Are you sure you want to delete this client?'
+3. Cancel button is displayed
+4. Yes button is displayed"
+
+DELETE_CLIENT_008,"Delete dialog closes after successful deletion","Delete Confirmation dialog is displayed.","Client Name","1. Click Yes","1. Confirmation dialog closes automatically
+2. Client is removed from the list
+3. Success notification is displayed"
+
+DELETE_CLIENT_009,"Delete one client does not affect other clients","At least two clients exist.","Client A","1. Delete Client A
+2. Search for Client B","1. Client A is deleted
+2. Client B remains in the client list"
+
+DELETE_CLIENT_010,"Search result updates after deletion","Client has been deleted successfully.","Deleted Client Name","1. Search for the deleted client","1. Deleted client is not returned in the search results"
+
+DELETE_CLIENT_011,"Action menu closes after selecting Delete","Action menu is displayed.","N/A","1. Select Delete","1. Action menu is closed
+2. Delete Confirmation dialog is displayed"
+
+DELETE_CLIENT_012,"Delete client from filtered search result","A client matching the search keyword exists.","Client Name","1. Search for the client
+2. Delete the client using the Action menu
+3. Confirm deletion","1. Client is deleted successfully
+2. Search result refreshes automatically
+3. Deleted client no longer appears in the filtered result"
