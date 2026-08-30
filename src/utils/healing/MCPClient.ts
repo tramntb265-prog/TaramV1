@@ -1,4 +1,4 @@
-import { OpenAI } from 'openai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import * as dotenv from 'dotenv';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -14,27 +14,21 @@ export interface McpHealingResponse {
 }
 
 export class McpClient {
-  private openai: OpenAI;
+  private genAI: GoogleGenerativeAI;
   private model: string;
   private skillFilePath: string;
   private maxRetries = 2;
 
   constructor() {
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
     if (!apiKey) {
       throw new Error(
-        '[MCP Error] OPENAI_API_KEY is missing in environment variables.'
+        '[MCP Error] GOOGLE_GENERATIVE_AI_API_KEY is missing in environment variables.'
       );
     }
 
-    this.openai = new OpenAI({
-      apiKey,
-      baseURL:
-        process.env.OPENAI_BASE_URL ||
-        'https://generativelanguage.googleapis.com/v1beta/openai/'
-    });
-
-    this.model = process.env.OPENAI_MODEL || 'gemini-2.5-flash';
+    this.genAI = new GoogleGenerativeAI(apiKey);
+    this.model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
     const filename = fileURLToPath(import.meta.url);
     const dirname = path.dirname(filename);
@@ -127,22 +121,29 @@ Return ONLY valid JSON with properties:
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        const response = await this.openai.chat.completions.create(
-          {
-            model: this.model,
-            messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: JSON.stringify(userPayload) }
-            ],
-            response_format: { type: 'json_object' },
-            temperature: 0.1
-          },
-          {
-            timeout: 10_000
-          }
-        );
+        const model = this.genAI.getGenerativeModel({
+          model: this.model,
+          systemInstruction: systemPrompt
+        });
 
-        const rawContent = response.choices[0]?.message?.content;
+        const response = await model.generateContent({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  text: JSON.stringify(userPayload)
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json'
+          }
+        });
+
+        const rawContent = response.response.text();
         if (!rawContent) {
           lastError = new Error('Empty LLM response');
           continue;

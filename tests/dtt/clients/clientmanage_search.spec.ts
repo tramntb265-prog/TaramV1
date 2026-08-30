@@ -1,5 +1,5 @@
-import { test } from '../../src/fixtures/fixture.js';
-import { ClientManageSearchWorkflow } from '../../src/workflows/client-management/clientManageSearch.workflow.js';
+import { test } from '../../../src/fixtures/fixture.js';
+import { ClientManageSearchWorkflow } from '../../../src/workflows/clients/clientManageSearch.workflow.js';
 
 test.describe('@ClientsManage Client Management Search', () => {
   test('TS_CM_SRCH_01 Search client with exact match', async ({ appPage, leftMenu }) => {

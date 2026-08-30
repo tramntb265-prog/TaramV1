@@ -4,10 +4,11 @@
   "description": "Playwright Automation Framework with MCP AI Self-Healing",
   "main": "index.js",
   "scripts": {
-    "test:clients": "playwright test clients/clientsManage.spec.ts -c ./config/playwright.config.ts",
-    "test:clients1": "playwright test -c ./config/playwright.config.ts --grep @ClientsManage --headed",
-    "test:clients_ui": "playwright test -c ./config/playwright.config.ts tests/clients --ui",
-    "test:quotes_ui": "playwright test -c ./config/playwright.config.ts tests/quotes --ui"
+    "test:clients": "playwright test -c ./config/playwright.config.ts --grep @ClientsManage --headed",
+    "test:clients_ui": "playwright test -c ./config/playwright.config.ts tests/dtt/clients --ui",
+    "test:quotes_ui": "playwright test -c ./config/playwright.config.ts tests/dtt/quotes --ui",
+    "test:responsive": "playwright test -c ./config/playwright.config.ts tests/responsive --project='iPhone 13'",
+    "ee": "npx playwright test tests/dtt/quotes/addquote.spec.ts -c ./config/playwright.config.ts --grep 'QUOTE_HAPPY_003'"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +20,7 @@
     "typescript": "^5.0.0"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.21.0",
     "cheerio": "^1.2.0",
     "dotenv": "^16.4.5",
     "openai": "^4.28.0"

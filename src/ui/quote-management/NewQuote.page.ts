@@ -190,7 +190,7 @@ export class NewQuotePage {
         await this.ndisDialog.waitFor({ state: 'visible', timeout: 15000 });
     }
 
-    async fillAndSaveNdisItem(data: NdisItemData): Promise<void> {
+    async fillNdisItemData(data: NdisItemData): Promise<void> {
         await runActionWithHealing(this.page, this.ndisSearchBtn, 'click', async () => {
             await this.ndisSearchBtn.click();
         }, { test: 'quote-ndis-search-item', value: data.searchKeyword });
@@ -215,12 +215,19 @@ export class NewQuotePage {
                 await this.ndisDescriptionTextarea.fill(data.description!);
             }, { value: data.description, test: 'quote-ndis-description' });
         }
+    }
 
+    async saveNdisItem(): Promise<void> {
         await runActionWithHealing(this.page, this.ndisSaveBtn, 'click', async () => {
             await this.ndisSaveBtn.click();
         }, { test: 'quote-ndis-save' });
 
         await this.addNdisItemSuccessToast.waitFor({ state: 'visible', timeout: 15000 });
+    }
+
+    async fillAndSaveNdisItem(data: NdisItemData): Promise<void> {
+        await this.fillNdisItemData(data);
+        await this.saveNdisItem();
     }
 
     async openAddInventoryItem(): Promise<void> {
@@ -233,10 +240,17 @@ export class NewQuotePage {
         await this.inventoryDialog.waitFor({ state: 'visible', timeout: 15000 });
     }
 
-    async fillAndSaveInventoryItem(data: InventoryItemData, addAnother: boolean = false): Promise<void> {
+    async fillInventoryItemData(data: InventoryItemData): Promise<void> {
         await runActionWithHealing(this.page, this.invSearchBtn, 'click', async () => {
             await this.invSearchBtn.click();
         }, { test: 'quote-inventory-search-item', value: data.searchKeyword });
+
+        await this.inventorySearchPopover.waitFor({ state: 'visible', timeout: 15000 });
+        // input data into inventory search field
+        await runActionWithHealing(this.page, this.searchInventoryInput, 'fill', async () => {
+            await this.searchInventoryInput.fill(data.searchKeyword);
+        }, { value: data.searchKeyword, test: 'quote-inventory-search-input' });
+
         const option = this.page.getByRole('option', { name: new RegExp(data.searchKeyword, 'i') }).first();
         await healableToBeVisible(this.page, option, { test: 'quote-inventory-search-option-visible', timeout: 15000 });
         await runActionWithHealing(this.page, option, 'click', async () => {
@@ -258,20 +272,30 @@ export class NewQuotePage {
                 await this.invDescriptionTextarea.fill(data.description!);
             }, { value: data.description, test: 'quote-inventory-description' });
         }
+    }
 
-        if (addAnother) {
-            await runActionWithHealing(this.page, this.invAddAnotherBtn, 'click', async () => {
-                await this.invAddAnotherBtn.click();
-            }, { test: 'quote-inventory-add-another' });
-            return;
-        }
-
+    async saveInventoryItem(): Promise<void> {
         await runActionWithHealing(this.page, this.invSaveBtn, 'click', async () => {
             await this.invSaveBtn.click();
         }, { test: 'quote-inventory-save' });
 
         await this.createNdisItemSuccessToast.waitFor({ state: 'visible', timeout: 15000 });
         await this.inventoryDialog.waitFor({ state: 'hidden', timeout: 15000 });
+    }
+
+    async addAnotherInventoryItem(): Promise<void> {
+        await runActionWithHealing(this.page, this.invAddAnotherBtn, 'click', async () => {
+            await this.invAddAnotherBtn.click();
+        }, { test: 'quote-inventory-add-another' });
+    }
+
+    async fillAndSaveInventoryItem(data: InventoryItemData, addAnother: boolean = false): Promise<void> {
+        await this.fillInventoryItemData(data);
+        if (addAnother) {
+            await this.addAnotherInventoryItem();
+        } else {
+            await this.saveInventoryItem();
+        }
     }
 
     async selectPaymentMethod(method: PaymentMethodType): Promise<void> {

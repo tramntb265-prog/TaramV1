@@ -8,6 +8,7 @@ export interface CreateQuoteInput {
   ndisKeyword: string;
   quantity: string;
   paymentMethod: PaymentMethodType;
+  description?: string;
 }
 
 export interface CreateQuoteWithInventoryInput {
@@ -35,10 +36,12 @@ export class AddQuoteWorkflow implements WorkflowContract<void> {
     await this.openNewQuotePage();
     await this.newQuotePage.openAndSearchClient(input.clientName);
     await this.newQuotePage.openAddNdisServiceItem();
-    await this.newQuotePage.fillAndSaveNdisItem({
+    await this.newQuotePage.fillNdisItemData({
       searchKeyword: input.ndisKeyword,
       quantity: input.quantity,
+      description: input.description,
     });
+    await this.newQuotePage.saveNdisItem();
     await this.newQuotePage.selectPaymentMethod(input.paymentMethod);
     await this.newQuotePage.clickSendAndConfirm();
     await this.newQuotePage.expectQuoteSent();
@@ -48,10 +51,11 @@ export class AddQuoteWorkflow implements WorkflowContract<void> {
     await this.openNewQuotePage();
     await this.newQuotePage.openAndSearchClient(input.clientName);
     await this.newQuotePage.openAddInventoryItem();
-    await this.newQuotePage.fillAndSaveInventoryItem({
+    await this.newQuotePage.fillInventoryItemData({
       searchKeyword: input.inventoryKeyword,
       quantity: input.quantity,
     });
+    await this.newQuotePage.saveInventoryItem();
     await this.newQuotePage.selectPaymentMethod(input.paymentMethod);
     await this.newQuotePage.clickSendAndConfirm();
     await this.newQuotePage.expectQuoteSent();

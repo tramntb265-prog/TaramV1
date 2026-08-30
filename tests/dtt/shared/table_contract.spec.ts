@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
-import { test } from '../../src/fixtures/fixture.js';
-import { TableContractWorkflow } from '../../src/workflows/shared/tableContract.workflow.js';
-import type { LeftMenuPage } from '../../src/ui/common/leftMenu.page.js';
+import { test } from '../../../src/fixtures/fixture.js';
+import { TableContractWorkflow } from '../../../src/workflows/shared/tableContract.workflow.js';
+import type { LeftMenuPage } from '../../../src/ui/common/leftMenu.page.js';
 
 type SharedFixtureInput = {
   appPage: Page;

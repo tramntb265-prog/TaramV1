@@ -1,5 +1,5 @@
-import { test } from '../../src/fixtures/fixture.js';
-import { AddClientWorkflow } from '../../src/workflows/client-management/addClient.workflow.js';
+import { test } from '../../../src/fixtures/fixture.js';
+import { AddClientWorkflow } from '../../../src/workflows/clients/addClient.workflow.js';
 
 const VALID_NDIS_NUMBER = process.env.TEST_VALID_NDIS_NUMBER;
 const INVALID_NDIS_NUMBER = process.env.TEST_INVALID_NDIS_NUMBER ?? '<invalid>';

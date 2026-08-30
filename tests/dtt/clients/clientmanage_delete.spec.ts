@@ -1,5 +1,5 @@
-import { test } from '../../src/fixtures/fixture.js';
-import { ClientManageDeleteWorkflow } from '../../src/workflows/client-management/clientManageDelete.workflow.js';
+import { test } from '../../../src/fixtures/fixture.js';
+import { ClientManageDeleteWorkflow } from '../../../src/workflows/clients/clientManageDelete.workflow.js';
 
 test.describe('@ClientsManage Client Management Delete', () => {
     test.describe.configure({ timeout: 120000 });

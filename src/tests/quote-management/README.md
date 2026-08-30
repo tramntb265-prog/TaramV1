@@ -3,7 +3,9 @@
 ## Scope
 - Test cases covered:
   - QUOTE_HAPPY_001
-- Last updated: 2026-08-27
+  - QUOTE_HAPPY_002
+  - QUOTE_HAPPY_003
+- Last updated: 2026-08-29
 
 ## Files
 - Spec: tests/quotes/addquote.spec.ts

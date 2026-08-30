@@ -1,5 +1,5 @@
-import { test } from '../../src/fixtures/fixture.js';
-import { ClientManageWorkflow } from '../../src/workflows/client-management/clientManage.workflow.js';
+import { test } from '../../../src/fixtures/fixture.js';
+import { ClientManageWorkflow } from '../../../src/workflows/clients/clientManage.workflow.js';
 
 test.describe('@ClientsManage Client Management', () => {
 	test('CM_001 Open Client Management page', async ({ appPage, leftMenu }) => {
